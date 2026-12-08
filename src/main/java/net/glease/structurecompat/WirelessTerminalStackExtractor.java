@@ -70,7 +70,7 @@ abstract class WirelessTerminalStackExtractor extends MEInventoryStackExtractor 
         if (sg == null) return null;
         IMEMonitor<IAEItemStack> rawInventory = sg.getItemInventory();
         if (rawInventory == null) return null;
-        if (!rangeCheck(source, player, grid)) return null;
+        if (!wh.hasInfinityRange(source) && !rangeCheck(source, player, grid)) return null;
         IEnergySource power = new WirelessTerminalEnergySource(wh, source, player);
         IViewCellStorage viewCellStorage = getViewCellStorage(source);
         IPartitionList<IAEItemStack> filter;
