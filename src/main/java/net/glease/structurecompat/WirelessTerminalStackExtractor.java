@@ -34,6 +34,7 @@ import appeng.api.storage.IMEInventoryHandler;
 import appeng.api.storage.IMEMonitor;
 import appeng.api.storage.StorageChannel;
 import appeng.api.storage.data.IAEItemStack;
+import appeng.api.storage.data.IAEStackType;
 import appeng.api.storage.data.IItemList;
 import appeng.api.util.DimensionalCoord;
 import appeng.items.storage.ItemViewCell;
@@ -69,7 +70,7 @@ abstract class WirelessTerminalStackExtractor extends MEInventoryStackExtractor 
         if (sg == null) return null;
         IMEMonitor<IAEItemStack> rawInventory = sg.getItemInventory();
         if (rawInventory == null) return null;
-        if (!rangeCheck(source, player, grid)) return null;
+        if (!wh.hasInfinityRange(source) && !rangeCheck(source, player, grid)) return null;
         IEnergySource power = new WirelessTerminalEnergySource(wh, source, player);
         IViewCellStorage viewCellStorage = getViewCellStorage(source);
         IPartitionList<IAEItemStack> filter;
@@ -198,6 +199,11 @@ abstract class WirelessTerminalStackExtractor extends MEInventoryStackExtractor 
 
                 public IAEItemStack getFirstItem() {
                     return out.getFirstItem();
+                }
+
+                @Override
+                public IAEStackType<IAEItemStack> getStackType() {
+                    return out.getStackType();
                 }
 
                 public int size() {
