@@ -34,6 +34,7 @@ import appeng.api.storage.IMEInventoryHandler;
 import appeng.api.storage.IMEMonitor;
 import appeng.api.storage.StorageChannel;
 import appeng.api.storage.data.IAEItemStack;
+import appeng.api.storage.data.IAEStackType;
 import appeng.api.storage.data.IItemList;
 import appeng.api.util.DimensionalCoord;
 import appeng.items.storage.ItemViewCell;
@@ -198,6 +199,11 @@ abstract class WirelessTerminalStackExtractor extends MEInventoryStackExtractor 
 
                 public IAEItemStack getFirstItem() {
                     return out.getFirstItem();
+                }
+
+                @Override
+                public IAEStackType<IAEItemStack> getStackType() {
+                    return out.getStackType();
                 }
 
                 public int size() {

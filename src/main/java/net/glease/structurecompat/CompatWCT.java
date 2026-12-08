@@ -3,12 +3,12 @@ package net.glease.structurecompat;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.item.ItemStack;
 import net.p455w0rd.wirelesscraftingterminal.api.IWirelessCraftingTerminalItem;
-import net.p455w0rd.wirelesscraftingterminal.common.inventory.WCTInventoryViewCell;
 
 import com.gtnewhorizon.structurelib.util.InventoryUtility;
 
 import appeng.api.implementations.tiles.IViewCellStorage;
 import appeng.api.networking.IGrid;
+import appeng.items.contents.WirelessTerminalViewCells;
 
 @Compat("ae2wct")
 public class CompatWCT {
@@ -30,7 +30,7 @@ public class CompatWCT {
 
             @Override
             protected IViewCellStorage getViewCellStorage(ItemStack is) {
-                return () -> new WCTInventoryViewCell(is);
+                return () -> new WirelessTerminalViewCells(is);
             }
         });
     }
